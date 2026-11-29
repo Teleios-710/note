@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개인별 개념 노트</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="note-header">
+    <div class="header-top">
+      <div class="brand-group">
+        <h1 class="app-title">개념 노트</h1>
+        <span id="currentUserBadge" class="user-badge">사용자: 기본 사용자</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="switchUserBtn" class="switch-user-btn">사용자 전환</button>
+        <button type="button" id="newNoteBtn" class="new-note-btn">+ 새 노트</button>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <label for="titleSearch" class="sr-only">제목 검색</label>
+      <input
+        type="search"
+        id="titleSearch"
+        class="title-search"
+        placeholder="내 노트 제목 검색..."
+        autocomplete="off"
+      >
+      <button type="button" id="clearSearchBtn" class="clear-btn">지우기</button>
+    </div>
+
+    <nav id="tagBar" class="tag-bar" aria-label="내 저장 태그 목록">
+      <button type="button" class="tag-chip is-active" data-tag="전체">전체</button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <section class="note-list-panel" aria-label="내 노트 목록">
+      <div class="panel-meta">
+        <span id="noteCount">노트 0개</span>
+        <span id="activeFilterLabel">필터: 전체</span>
+      </div>
+
+      <ul id="noteList" class="note-list"></ul>
+
+      <p id="emptyListMsg" class="empty-msg">
+        아직 작성한 노트가 없습니다. 상단의 <strong>+ 새 노트</strong>를 눌러 첫 노트를 적어 보세요.
+      </p>
+    </section>
+
+    <section class="note-viewer-panel" aria-label="노트 작성 및 보기">
+      <div id="emptyViewerMsg" class="empty-viewer-msg">
+        <strong>+ 새 노트</strong> 버튼을 누르면 바로 노트를 작성할 수 있습니다.
+      </div>
+
+      <article id="viewerCard" class="viewer-card" hidden>
+        <div class="viewer-top">
+          <div class="viewer-meta-left">
+            <span id="viewerTag" class="viewer-tag"></span>
+            <span id="viewerDate" class="viewer-date"></span>
+          </div>
+          <button type="button" id="deleteViewerNoteBtn" class="delete-btn">삭제</button>
+        </div>
+        <h2 id="viewerTitle" class="viewer-title"></h2>
+        <div id="viewerBody" class="viewer-body"></div>
+      </article>
+
+      <form id="noteForm" class="note-form" hidden>
+        <h2 class="form-title">새 노트 작성</h2>
+
+        <label for="noteTitleInput" class="field-label">제목</label>
+        <input
+          type="text"
+          id="noteTitleInput"
+          class="field-input"
+          placeholder="개념 이름이나 노트 제목을 입력하세요"
+          required
+        >
+
+        <label for="noteTagInput" class="field-label">태그</label>
+        <input
+          type="text"
+          id="noteTagInput"
+          class="field-input"
+          list="savedTagDatalist"
+          placeholder="예: 웹, 보안, 자료구조 (입력 후 재사용 가능)"
+          autocomplete="off"
+        >
+        <datalist id="savedTagDatalist"></datalist>
+
+        <label for="noteContentInput" class="field-label">내용</label>
+        <textarea
+          id="noteContentInput"
+          class="field-textarea"
+          rows="8"
+          placeholder="배운 개념과 설명을 입력하세요"
+          required
+        ></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="save-btn">저장</button>
+          <button type="button" id="cancelFormBtn" class="cancel-btn">취소</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
